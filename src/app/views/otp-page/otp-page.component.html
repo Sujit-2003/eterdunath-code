@@ -1,0 +1,42 @@
+<div class="auth-container" [ngClass]="mode">
+  <div class="auth-branding">
+    <div class="branding-content">
+      <a routerLink="/home" class="brand-logo">
+        <img src="assets/images/telyra.png" alt="Telyra" class="logo-img">
+      </a>
+      <div class="brand-text">
+        <h1>Verify Your Account</h1>
+        <p>One last step! Enter the OTP sent to your registered email to activate your account.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-form-wrapper">
+    <div class="auth-form-container">
+      <div class="form-header">
+        <div class="otp-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h2>OTP Verification</h2>
+        <p>Enter the 6-digit code sent to your email</p>
+      </div>
+
+      <form [formGroup]="otpForm" (ngSubmit)="onSubmitOTP()" class="auth-form">
+        <div class="otp-input-wrapper">
+          <ng-otp-input formControlName="otp" [config]="{ length: 6, containerStyles: { 'display': 'flex', 'justify-content': 'center', 'gap': '10px' }, inputStyles: { 'width': '50px', 'height': '56px', 'font-size': '20px', 'text-align': 'center', 'border-radius': '12px' } }"></ng-otp-input>
+        </div>
+
+        <button type="submit" class="auth-submit-btn" [disabled]="otpForm.invalid || isLoading" [ngClass]="{'loading': isLoading}">
+          <span *ngIf="!isLoading">Verify OTP</span>
+          <span *ngIf="isLoading" class="btn-loader"></span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Didn't receive the code? <a routerLink="/register">Try again</a></p>
+      </div>
+    </div>
+  </div>
+</div>

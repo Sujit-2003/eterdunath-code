@@ -10,17 +10,10 @@ import { WebService } from './services/web.service';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  constructor( private webService: WebService ) {
+  constructor(private webService: WebService) {
     const theme = localStorage.getItem("mode") || "light";
-    // const theme = localStorage.getItem("mode") || "dark";
     document.documentElement.dataset['theme'] = theme;
     document.documentElement.classList.value = "";
     document.documentElement.classList.add(theme);
-    // this.webService.PostWithStaticHeaders('getMasterdata', {
-    //   orgid: '0',
-    //   hflag: 'S'
-    // }).subscribe((res: any) => {
-    //   console.log(res);
-    // });
   }
 }

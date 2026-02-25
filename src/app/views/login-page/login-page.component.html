@@ -1,0 +1,91 @@
+<div class="auth-container" [ngClass]="mode">
+  <!-- Left Side - Branding -->
+  <div class="auth-branding">
+    <div class="branding-overlay"></div>
+    <div class="branding-content">
+      <a routerLink="/home" class="brand-logo">
+        <img src="assets/images/telyra.png" alt="Telyra" class="logo-img">
+      </a>
+      <div class="brand-text">
+        <h1>Welcome Back</h1>
+        <p>Discover, collect, and sell extraordinary digital art & NFTs on the world's leading marketplace.</p>
+      </div>
+      <div class="brand-stats">
+        <div class="stat-item">
+          <span class="stat-number">10K+</span>
+          <span class="stat-label">Artworks</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">5K+</span>
+          <span class="stat-label">Artists</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">50K+</span>
+          <span class="stat-label">Users</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side - Login Form -->
+  <div class="auth-form-wrapper">
+    <div class="auth-form-container">
+      <div class="form-header">
+        <h2>Sign In</h2>
+        <p>Enter your credentials to access your account</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmitLogin()" class="auth-form">
+        <!-- Email Field -->
+        <div class="form-field">
+          <label for="emailId">Email Address</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <input type="email" id="emailId" formControlName="emailId" placeholder="Enter your email address" autocomplete="email">
+          </div>
+          <span class="field-error" *ngIf="loginForm.get('emailId')?.touched && loginForm.get('emailId')?.hasError('email')">
+            Please enter a valid email address
+          </span>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-field">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="toggle-password" (click)="togglePassword()">
+              <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-submit-btn" [disabled]="loginForm.invalid || isLoading" [ngClass]="{'loading': isLoading}">
+          <span *ngIf="!isLoading">Sign In</span>
+          <span *ngIf="isLoading" class="btn-loader"></span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Don't have an account? <a routerLink="/register">Create Account</a></p>
+      </div>
+
+      <a routerLink="/home" class="back-to-home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </div>
+</div>

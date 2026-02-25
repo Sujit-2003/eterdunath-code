@@ -44,11 +44,11 @@ export class AddAddressComponent {
       pincode: formValue.pinCode,
       id: 0
     };
-    // this.service.PostDynamicWithAlert('addUserAddress', data).subscribe((res: any) => {
-    //   if (res.code === 0) {
-    //     this.location.back();
-    //   }
-    // });
+    this.service.PostDynamicWithAlert('addUserAddress', data).subscribe((res: any) => {
+      if (res.code === 0) {
+        this.location.back();
+      }
+    });
   }
 
 }
