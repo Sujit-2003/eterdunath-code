@@ -1,0 +1,34 @@
+<app-breadcrumb [title]="'FAQs'" />
+ 
+  <section class="faq-section">
+    <div class="container">
+      <div class="custom-accordion-card">
+        <div class="accordion" id="nftFaqAccordion">
+            @for (item of faqsList; track $index) {
+                <div class="accordion-item">
+            <button (click)="active = item.id"
+              class="accordion-button positive-relative gap-4 fw-medium h5 sm justify-content-between align-items-start transition-03-linear"
+              type="button" [ngClass]="active !== item.id ? 'collapsed' : '' "
+              [id]="item.id" >
+              {{item.question}}
+              <span
+                class="faq-btn flex-shrink-0 d-flex justify-content-center align-items-center position-relative z-2">
+                <span class="position-absolute d-inline-block transition-03-linear z-2"></span>
+                <span class="position-absolute d-inline-block transition-03-linear z-2"></span>
+              </span>
+            </button>
+            <div [id]="item.id" class="accordion-collapse collapse" [ngClass]="active === item.id ? 'show' : ''" 
+              data-bs-parent="#nftFaqAccordion">
+              <div class="accordion-body">
+                <p class="lg">
+                  {{item.response}}
+                </p>
+              </div>
+            </div>
+          </div>
+            }
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Fqa Section End -->

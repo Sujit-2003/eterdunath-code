@@ -1,0 +1,112 @@
+<app-breadcrumb [title]="'Checkout'" />
+ 
+  <section class="faq-section">
+    <div class="container">
+      <div class="row">
+        <!-- <div class="col-md-8 col-sm-12">
+            <h2 class=" mb-3 explore-product-category-title explore-product-sub-title text-start small-title bg-text text-capitalize">
+                Place Order
+            </h2>
+            <p class="mb-5">Select Address</p>
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                <div class="nav-card" style="min-height: 275px;"> 
+                    <a routerLink="/add-address" class="p-5 justify-content-center">
+                        <div class="text-center creators-details-wrapper">
+                            <span class="d-block p lg ">+</span>
+                            <h2 class="p lg  fw-semibold pt-1 mt-2">Add New Address</h2>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            @for (address of userAddresses; track $index) {
+                <div class="col-md-4 col-sm-12">
+                    <div class="nav-card" style="min-height: 275px;"> 
+                        <div class="p-5">
+                            <div class="">
+                                <h2 class="p lg  fw-semibold mb-1">{{address.address1}},</h2>
+                                <h2 class="p lg  fw-semibold mb-1">{{address.address2}},</h2>
+                                <h2 class="p lg  fw-semibold mb-1">{{address.ucity}}, {{address.ustate}},</h2>
+                                <h2 class="p lg  fw-semibold mb-1">{{address.ucountry}}, {{address.pincode}}.</h2>
+                            </div>
+                        </div>
+                        <div class="text-center pb-4">
+                            <button [ngClass]="onCheckAddressActive(address) ? 'addressActive' : '' " class="collection-items-list-count position-relative d-flex 
+                              mx-auto  justify-content-center z-1" (click)="onSelectAddress(address)"> {{onCheckAddressActive(address) ? 'Selected' : 'Select'}} 
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+            </div>
+        </div> -->
+        <div class="col-md-12 col-sm-12 p-4"> 
+            <!-- <div class="nav-card">
+              <div class="nav-card-collection-wrapper d-grid">
+                <div class="nav-card-collection nav-card-collection-first position-relative ratio ratio-16x9">
+                  <img [src]="cartDetails.imgpath">
+                </div>
+              </div>
+              <div class="nav-card-collection-bottom-wrapper d-grid position-relative z-1">
+                <div class="d-flex align-items-center">
+                  <div class="nav-card-collection-bottom-avatar rounded-circle text-center position-relative flex-0-auto">
+                    <img src="assets/images/user_1.png" style="height: 40px;">
+                  </div>
+                  <div class="nav-card-collection-bottom-avatar-details">
+                    <a class="line-clamp-2 p text-break text-ellipsis fw-semibold h6"> {{cartDetails.itemname}}</a>
+                    <div class="d-flex align-items-center">
+                      <span class="p xs fw-normal text-ellipsis line-clamp-2 text-break transition-03-linear">
+                        by {{cartDetails.aname}}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="my-auto collection-items-list-count position-relative z-1 priceActive">
+                  <span class="d-block p sm ">
+                    {{cartDetails.itemcost}}
+                  </span>
+                </div>
+                <div class="mt-5 mb-5 text-center">
+                    <button type="button" (click)="onSubmitOrder()" [disabled]="checkoutForm.invalid" class="button mt-2 primary-btn placeholder-grey">Place Order</button>
+                </div>
+              </div>
+            </div> -->
+
+             <div class="nav-card" style="padding: 20px;">
+              @for (item of cartDetails; track $index) {
+                <div class="nav-card-collection-bottom-wrapper d-grid position-relative z-1 mt-2 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="nav-card-collection-bottom-avatar rounded-circle text-center position-relative flex-0-auto">
+                    <img [src]="item.image_url" style="height: 40px;">
+                  </div>
+                  <div class="nav-card-collection-bottom-avatar-details">
+                    <a class="line-clamp-2 p text-break text-ellipsis fw-semibold h6"> {{item.itemname}}</a>
+                    <div class="d-flex align-items-center">
+                      <span class="p xs fw-normal text-ellipsis line-clamp-2 text-break transition-03-linear">
+                        by {{item?.artist?.aname}}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="my-auto position-relative z-1 ">
+                  <span class="d-block p sm ">
+                    &#8377; {{item.itemcost}}
+                  </span>
+                </div>
+                
+              </div>
+              }
+              <div class="mt-5 mb-5">
+                <div class="mt-5 mb-5" >
+                  <h6>Total :  <span class="collection-items-list-count position-relative z-1 priceActive p sm" style="float: right;">&#8377;  {{totalCost}}</span></h6>
+                </div>
+              </div>
+              <div class="mt-5 mb-5 text-center">
+                    <button type="button" (click)="onSubmitOrder()" class="button mt-2 primary-btn placeholder-grey">Place Order</button>
+                </div>
+            </div>
+            
+        </div>
+      </div>
+    </div>
+  </section>

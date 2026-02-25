@@ -1,0 +1,42 @@
+ <div class="pagination-wrapper d-flex justify-content-xl-start justify-content-center align-items-center">
+              <nav>
+                <ul class="pagination">
+                  <li class="page-item">
+                    <button [disabled]="page === 1" class="page-link d-flex justify-content-center align-items-center position-relative"
+                      aria-label="Next" (click)="pageChange(page - 1)" >
+                      <span aria-hidden="true" data-icon="iconNextArrow"
+                        class="explore-product-pagination-arrow d-flex justify-content-center align-items-center transition-03-linear">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 12.75C20.4142 12.75 20.75 12.4142 20.75 12C20.75 11.5858 20.4142 11.25 20 11.25L20 12.75ZM20 11.25L4 11.25L4 12.75L20 12.75L20 11.25Z" fill="currentColor"/>
+    <path d="M10 18L4 12L10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+                    </span>
+                    </button>
+                  </li>
+                  <li *ngIf="page > 1" class="page-item" (click)="pageChange(page - 1)"><button
+                      class="page-link  fw-normal p sm d-flex justify-content-center align-items-center position-relative">{{page - 1}}</button>
+                  </li>
+                  <li class="page-item" ><button
+                      class="page-link active fw-normal p sm d-flex justify-content-center align-items-center position-relative">{{page}}</button>
+                  </li>
+                  <li *ngIf="noOfpages > page + 1" class="page-item" (click)="pageChange(page + 1)"><button
+                      class="page-link fw-normal p sm d-flex justify-content-center align-items-center position-relative">{{page + 1}}</button>
+                  </li>
+                  <li *ngIf="page === 1 && noOfpages > page + 2" class="page-item" (click)="pageChange(page + 2)"><button
+                      class="page-link fw-normal p sm d-flex justify-content-center align-items-center position-relative">{{page + 2}}</button>
+                  </li>
+                  <li class="page-item">
+                    <button [disabled]="noOfpages === page" class="page-link d-flex justify-content-center align-items-center position-relative"
+                      aria-label="Next" (click)="pageChange(page + 1)">
+                      <span aria-hidden="true" data-icon="iconPrevArrow"
+                        class="explore-product-pagination-arrow d-flex justify-content-center align-items-center transition-03-linear">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4.66669 13.25C4.25247 13.25 3.91669 13.5858 3.91669 14C3.91669 14.4142 4.25247 14.75 4.66669 14.75V13.25ZM4.66669 14.75H23.3334V13.25H4.66669V14.75Z" fill="currentColor"/>
+    <path d="M16.3333 7L23.3333 14L16.3333 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+                    </span>
+                    </button>
+                  </li>
+                </ul>
+              </nav>
+            </div>

@@ -1,0 +1,60 @@
+<app-breadcrumb [title]="'Cart'" />
+
+<section>
+    <div class="container">
+        <div class="row">
+             <div class="collection-stats table-responsive sm mt-5 fw-normalall-scrollbar">
+                <table class="table table-transparent">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th class="p sm fw-normal fw-normal">
+                        Item Name
+                      </th>
+                      <th class="p sm fw-normal fw-normal">
+                        Author
+                      </th>
+                      <th class="p sm fw-normal fw-normal">
+                        Cost
+                      </th>
+                      <th class="p sm fw-normal fw-normal">
+                        Action
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of cartList; track $index) {
+                      <tr>
+                      <td>
+                        <img [src]="item.image_url" style="width: 150px">
+                      </td>
+                      <td>
+                        <h6 class="sm ml-2">{{item.itemname}}</h6> 
+                      </td>
+                      <td>
+                        <h6 class="sm fw-normal">{{item?.artist?.aname}}</h6>
+                      </td>
+                      <td>
+                        <h6 class="sm fw-normal bloodmyst-isle">&#8377; {{item.itemcost}}</h6>
+                      </td>
+    
+                      <td>
+                        <a (click)="onClickRemove(item)" class="sm fw-normal">
+                          <svg width="24" height="24" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill="#FF0000" d="M14 3a1 1 0 0 1 0 2h-.154l-.704 9.153A2 2 0 0 1 11.148 16H4.852a2 2 0 0 1-1.994-1.847L2.154 5H2a1 1 0 1 1 0-2h3V2A2 2 0 0 1 6.85.005L7 0h2a2 2 0 0 1 1.995 1.85L11 2v1zm-2.16 2H4.159l.693 9h6.296zM9 2H7v1h2z"/></svg>
+                        </a>
+                      </td>
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            
+        </div>
+        <div class="mt-5">
+            <a routerLink="/" class="button primary-btn connect-wallet-button" style="width: 300px;" >Continue Shopping</a>
+            <!-- <a routerLink="/" class="button primary-btn connect-wallet-button" style="width: 300px; float: right;" >Proceed to Checkout</a> -->
+            <a *ngIf="cartList.length > 0" class="button primary-btn connect-wallet-button" (click)="onClickCheckout()"
+                 style="width: 300px; float: right;" >{{userDetails ? 'Proceed to Checkout' : 'Login to Checkout'}}</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+.footer-policies {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-policies li {
+  margin: 0 5px;
+}
+
+
+.footer-policies li::after {
+  content: '|';
+  margin-left: 10px;
+}
+
+
+.footer-policies li:last-child::after {
+  content: none;
+}

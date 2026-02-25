@@ -1,0 +1,105 @@
+<!-- Explore Item Details Hero Starts -->
+  <app-breadcrumb [title]="'Items List'" />
+  <!-- Explore Item Details Hero Ends -->
+
+  <!-- Explore Products Bottom Section Start -->
+  <section class="explore-products-bottom-section">
+    <div class="container">
+      <div class="row">
+        <!-- Explore Products Left Side Wrapper Start -->
+        <div class="explore-products-left-side-wrapper transition-03-linear col-3">
+          <div class="explore-product-filter-wrapper pe-xl-4">
+            <div class="explore-product-category-card">
+              <h3
+                class="explore-product-category-title explore-product-sub-title text-start small-title bg-text text-capitalize">
+                Categories</h3>
+                @for (category of categoryList; track $index) {
+                    <div class="form-check custom-checkbox-card ps-0">
+                        <input class="form-check-input cursor-pointer float-end" type="checkbox" (change)="categoryChange($event)" [checked]="containsAttrInUrl('category', category.id)" [value]="category.id" [id]="category.id"  >
+                        <label class="custom-checkbox-label p lg  transition-03-linear d-inline-block cursor-pointer" [for]="category.id">
+                            {{category.catname}}
+                        </label>
+                    </div>
+                }
+            </div>
+          </div>
+        </div>
+        <!-- Explore Products Left Side Wrapper End -->
+
+        <!-- Explore Products Right Side Wrapper Start -->
+        <div class="col-xl-9">
+          <div class="explore-products-right-side-wrapper">
+            <div class="explore-product-results-card d-flex justify-content-between transition-03-linear">
+              <div class="d-flex align-items-center position-relative">
+                <button
+                  class="explore-product-toggle-menu-open d-xl-none d-flex justify-content-center align-items-center">
+                  <span data-icon="iconFilter"
+                    class="explore-product-toggle-icon d-flex justify-content-center align-items-center"></span>
+                </button>
+                <!-- <h5 class="explore-product-result-text p lg fw-normal">Showing {{(page - 1)*9 + 1}}- {{page*9}} of {{filteredItemsList.length}} results</h5> -->
+              </div>
+              <!-- <div class="custom-dropdown-card">
+                <div class="dropdown">
+                  <button class="btn dropdown-toggle p sm d-flex justify-content-center align-items-center"
+                    type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="custom-dropdown-btn"></span>
+                    <span
+                      class="explore-dropdown-btn-icon d-flex justify-content-center align-items-center transition-03-linear"
+                      data-icon="iconDownArrow"></span>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item p sm custom-dropdown-link" href="javascript:void(0)">Default Sorting</a>
+                    </li>
+                    <li><a class="dropdown-item p sm custom-dropdown-link" href="javascript:void(0)">Sort by
+                        popularity</a></li>
+                    <li><a class="dropdown-item p sm custom-dropdown-link" href="javascript:void(0)">sort by price low
+                        to high</a></li>
+                    <li><a class="dropdown-item p sm custom-dropdown-link" href="javascript:void(0)">sort by price high
+                        to low</a></li>
+                  </ul>
+                </div>
+              </div> -->
+            </div>
+            <div class="explore-products-product-wrapper d-grid">
+              @for (item of itemsList; track $index) {
+                <a [routerLink]="['/item-details', item.id]">
+                <div class="explore-product-image-card overflow-hidden">
+                  <div class="live-auction-card ratio position-relative transition-03-linear">
+                    <div class="live-auction-img-card z-n1 position-absolute top-0 start-0 w-100 h-100">
+                      <img [src]="item.image_url">
+                    </div>
+                    <div
+                      class="live-auction-text-card position-absolute d-flex flex-column justify-content-end transition-03-linear">
+                      <div class="live-auction-card-data w-100 position-relative">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <h4
+                            class="live-auction-card-title  text-white fw-semibold text-ellipsis line-clamp-3 text-capitalize">
+                           {{item.itemname}}</h4>
+                        </div>
+                        <div class="d-flex align-items-center">
+                          <p class="live-auction-by xs fw-normal">by </p>
+                          <p class="live-auction-by-name xs fw-normal text-white">{{item?.artist?.aname}}</p>
+                        </div>
+                        <div class="live-auction-price-card d-flex align-items-center">
+                          <span class="live-auction-weth p xs d-inline-block fw-semibold">&#8377; {{item.itemcost}}</span>
+                        </div>
+                        <div class="live-auction-avatar-card rounded-circle position-absolute">
+                          <div class="live-auction-avatar w-100 h-100 text-center  rounded-circle overflow-hidden">
+                            <img [src]="$index % 3 === 0 ? 'assets/images/user_3.png' : $index % 3 === 1 ? 'assets/images/people.png' : 'assets/images/admin.png' " style="height: 40px; " />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              }
+            </div>
+            <app-pagination-component [page]="page" [noOfpages]="noOfpages" (pageChangeEvent)="pageChange($event)" ></app-pagination-component>
+          </div>
+        </div>
+        <!-- Explore Products Right Side Wrapper End -->
+      </div>
+    </div>
+  </section>
+  <!-- Explore Products Bottom Section End -->

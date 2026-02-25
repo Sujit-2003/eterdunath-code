@@ -1,0 +1,31 @@
+<section class="explore-hero-section position-relative">
+    <div class="container">
+      <div class="explore-hero-wrapper d-flex align-items-center justify-content-center flex-column">
+        <h2 class="explore-hero-banner-title font-secondary text-center fw-normal">{{title}}</h2>
+        <div class="breadcrumb-wrapper">
+          <ul class="d-flex align-items-center">
+            <li class="d-flex">
+              <a class="breadcrumb-link-text breadcrumb-link" data-cursor-text="Click me!"
+                data-cursor="nft-click-me-cursor">Home</a>
+              <span>
+                <i data-icon="breadcrumbArrow" class="breadcrumb-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M13.1714 12.0007L8.22168 7.05093L9.63589 5.63672L15.9999 12.0007L9.63589 18.3646L8.22168 16.9504L13.1714 12.0007Z" fill="currentcolor"></path>
+                    </svg>
+                </i>
+              </span>
+            </li>
+            <li>
+              <span class="breadcrumb-link-text breadcrumb-active-link">{{title}}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="hero-explore-left-star-line position-absolute top-0">
+      <app-star-line />
+    </div>
+    <div class="hero-explore-right-star-line position-absolute top-0">
+      <app-star-line [starClass]="'down-star'" />
+    </div>
+  </section>

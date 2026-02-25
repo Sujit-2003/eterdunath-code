@@ -1,0 +1,18 @@
+cart-container {
+  position: relative; /* Establishes positioning context for the count badge */
+  display: inline-block; /* Ensures the container wraps tightly around its contents */
+  cursor: pointer;
+}
+
+.cart-container .cart-count {
+  position: relative; /* Positions the badge relative to the container */
+  top: -10px; /* Adjust as needed to position vertically */
+  right: 10px; /* Adjust as needed to position horizontally */
+  background-color: red; /* Color of the badge background */
+  color: white; /* Color of the text */
+  border-radius: 50%; /* Makes the badge a circle */
+  padding: 2px 6px; /* Adjust padding to control size */
+  font-size: 12px; /* Size of the number */
+  line-height: 1; /* Ensures text is centered vertically */
+  text-align: center;
+}

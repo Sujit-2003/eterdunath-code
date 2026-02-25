@@ -1,0 +1,168 @@
+<app-breadcrumb [title]="'My Account'" />
+ 
+<section>
+    <div class="container">
+      <div class="custom-tabing position-sticky z-3">
+        <ul class="nav nav-tabs justify-content-start justify-content-md-center  overflow-x-auto overflow-y-hidden"
+          id="collection-ranking-tabing-title-tab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link position-relative " [ngClass]="selected === 'orders' ? 'active' : ''"  
+              type="button" role="tab" (click)="selected = 'orders'" >
+                Orders
+            </button>
+          </li>
+          <!-- <li class="nav-item" role="presentation">
+            <button class="nav-link position-relative" [ngClass]="selected === 'address' ? 'active' : ''" 
+              type="button" role="tab" (click)="selected = 'address'" >
+                Addresses
+            </button>
+          </li> -->
+        </ul>
+      </div>
+      <div class="tab-content collection-ranking-tabing-title-tabContent">
+        <div class="tab-pane fade " [ngClass]="selected === 'orders' ? 'show active' : ''" >
+          <div class="collection-stats table-responsive sm mt-5 fw-normalall-scrollbar">
+                <table class="table table-transparent">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th class="p sm fw-normal fw-normal">
+                        Items
+                      </th>
+                      <!-- <th class="p sm fw-normal fw-normal">
+                        Author
+                      </th> -->
+                      <th class="p sm fw-normal fw-normal">
+                        Total Cost
+                      </th>
+                      <th class="p sm fw-normal fw-normal">
+                        Order Date
+                      </th>
+                      <th class="p sm fw-normal fw-normal">
+                        Transaction Status
+                      </th>
+                      <!-- <th class="p sm fw-normal fw-normal">
+                        City
+                      </th> -->
+                      <th class="p sm fw-normal fw-normal">
+                        Status
+                      </th>
+                      <th class="p sm fw-normal fw-normal">
+                        Action
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (order of userOrders; track $index) {
+                      <tr>
+                      <td>{{order.id}}</td>
+                      <td>
+                        @for (item of order.items; track $index) {
+                          <div style="display: flex; margin: 5px;">
+                            <img [src]="item?.item_details?.image_url" style="max-height: 75px; margin-right: 10px;">
+                            <h6 class="sm ml-2 ">{{item?.item_details?.itemname}}</h6>
+                          </div>
+                        }
+                         
+                      </td>
+                      <!-- <td>
+                        <h6 class="sm fw-normal">{{order.aname}}</h6>
+                      </td> -->
+                      <td>
+                        <h6 class="sm fw-normal bloodmyst-isle">{{order.totalcost}}</h6>
+                      </td>
+                      <td>
+                        <h6 class="sm fw-normal">{{order.odate}}</h6>
+                      </td>
+                      
+                      <td>
+                        <h6 class="sm fw-normal">{{order?.payments[0]?.transactionstatus}}</h6>
+                        <button type="button" *ngIf="order?.payments[0]?.transactionstatus === 'Pending'" class="btn btn-secondary mt-2 " (click)="checkStatus(order?.payments[0]?.referenceId)" style="font-size: medium;" >Check Status</button>
+                      </td>
+                      <!-- <td>
+                        <h6 class="sm fw-normal">{{order.ucity}}</h6>
+                      </td> -->
+                      <td>
+                        <h6 class="sm fw-normal">{{order.ostatus}}</h6>
+                      </td>
+                      <td>
+                        <a (click)="onClickOrder(order)" class="sm fw-normal">
+                          <svg fill="none" style="height: 24px" xmlns="http://www.w3.org/2000/svg" stroke="#faf4f4" viewBox="0.5 -0.5 16 16"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M13 0L16 3L9 10H6V7L13 0Z" fill="#000000"></path> <path d="M1 1V15H15V9H13V13H3V3H7V1H1Z" fill="#000000"></path> </g></svg>
+                          <!-- <svg fill="none" style="height: 28px" xmlns="http://www.w3.org/2000/svg" viewBox="1 0 15 15"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M13 0L16 3L9 10H6V7L13 0Z" fill="#000000"></path> <path d="M1 1V15H15V9H13V13H3V3H7V1H1Z" fill="#000000"></path> </g></svg> -->
+                          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9.4994 15.1347L9.49943 15.1346L15.6626 8.97142C14.8238 8.6223 13.8303 8.04883 12.8907 7.10923C11.951 6.16948 11.3775 5.17581 11.0284 4.33691L4.86504 10.5002L4.86502 10.5003C4.38407 10.9812 4.14358 11.2217 3.93676 11.4869C3.69279 11.7996 3.48363 12.1381 3.31297 12.4962C3.16829 12.7997 3.06075 13.1224 2.84565 13.7677L1.71139 17.1705C1.60554 17.488 1.68819 17.8381 1.92487 18.0748C2.16156 18.3115 2.51167 18.3941 2.82922 18.2883L6.232 17.154C6.87728 16.9389 7.19993 16.8314 7.5035 16.6867C7.86159 16.516 8.20003 16.3069 8.51282 16.0629C8.77797 15.8561 9.01847 15.6156 9.4994 15.1347Z" fill="white"/>
+                            <path d="M17.3729 7.26121C18.6526 5.98145 18.6526 3.90656 17.3729 2.62681C16.0931 1.34705 14.0182 1.34705 12.7385 2.62681L11.9993 3.36601C12.0094 3.39657 12.0199 3.42756 12.0308 3.45895C12.3017 4.23991 12.8129 5.26366 13.7746 6.22534C14.7363 7.18702 15.76 7.69823 16.541 7.96917C16.5722 7.98001 16.6031 7.99047 16.6335 8.00054L17.3729 7.26121Z" fill="white"/>
+                          </svg> -->
+                        </a>
+                      </td>
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <!-- <div class="pagination-wrapper">
+                <nav aria-label="Page navigation" class="mt-5 pt-4">
+                  <ul class="pagination align-items-center justify-content-center">
+                    <li class="page-item">
+                      <button class="page-link d-flex justify-content-center align-items-center position-relative"
+                        aria-label="Next">
+                        <span aria-hidden="true" data-icon="iconNextArrow"
+                          class="explore-product-pagination-arrow d-flex justify-content-center align-items-center transition-all-03"></span>
+                      </button>
+                    </li>
+                    <li class="page-item"><button
+                        class="page-link fw-normal p sm d-flex justify-content-center align-items-center position-relative active">1</button>
+                    </li>
+                    <li class="page-item"><button
+                        class="page-link fw-normal p sm d-flex justify-content-center align-items-center position-relative">2</button>
+                    </li>
+                    <li class="page-item"><button
+                        class="page-link fw-normal p sm d-flex justify-content-center align-items-center position-relative">3</button>
+                    </li>
+                    <li class="page-item">
+                      <button class="page-link d-flex justify-content-center align-items-center position-relative"
+                        aria-label="Next">
+                        <span aria-hidden="true" data-icon="iconPrevArrow"
+                          class="explore-product-pagination-arrow d-flex justify-content-center align-items-center transition-all-03"></span>
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
+              </div> -->
+        </div>
+        <!-- <div class="tab-pane fade " [ngClass]="selected === 'address' ? 'show active' : ''" >
+          <div class="mt-5">
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                <div class="nav-card" style="min-height: 275px;"> 
+                    <a routerLink="/add-address" class="p-5 justify-content-center">
+                        <div class="text-center creators-details-wrapper">
+                            <span class="d-block p lg ">+</span>
+                            <h2 class="p lg  fw-semibold pt-1 mt-2">Add New Address</h2>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            @for (address of userAddresses; track $index) {
+                <div class="col-md-3 col-sm-6">
+                    <div class="nav-card" style="min-height: 275px;"> 
+                        <div class="p-5">
+                          <div class="text-center mb-5">
+                            <h6>Address {{$index + 1}}</h6>
+                          </div>
+                            <div class="">
+                                <h2 class="p lg  fw-semibold mb-1">{{address.address1}},</h2>
+                                <h2 class="p lg  fw-semibold mb-1">{{address.address2}},</h2>
+                                <h2 class="p lg  fw-semibold mb-1">{{address.ucity}}, {{address.ustate}},</h2>
+                                <h2 class="p lg  fw-semibold mb-1">{{address.ucountry}}, {{address.pincode}}.</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </section>

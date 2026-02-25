@@ -1,0 +1,44 @@
+.sign-in-form .form-control,
+.register-form .form-control {
+  display: block;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 14px 15px;
+  height: auto;
+  min-height: 48px;
+  box-sizing: border-box;
+  font-family: system-ui, Arial, sans-serif;
+  overflow: visible;
+  &:focus {
+    background-color: white;
+  }
+}
+
+.sign-in-form .btn,
+.register-form .btn {
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 14px 20px;
+  height: auto;
+  min-height: 48px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.form-label {
+  font-size: 14px;
+  line-height: 1.4;
+  // color: white
+}
+
+.sign-in-form,
+.register-form,
+.qrcode-tab-content-wrapper {
+  overflow: visible;
+}
+.dark .form-label {
+  color: white;
+}
+.light .form-label {
+  color: black
+}

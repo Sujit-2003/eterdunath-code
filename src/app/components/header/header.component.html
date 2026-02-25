@@ -1,0 +1,77 @@
+  <header class="position-fixed w-100 top-0 start-0 end-0  header " [ngClass]="scrolled ? 'header-scrolled' : ''" id="header">
+    <div class="container">
+      <div class="d-grid header-wrapper align-items-center">
+        <div class="header-left-wrapper d-flex">
+          <a routerLink="/"  class="header-logo-wrapper d-flex">
+            <!-- <img src="assets/images/pixro_logo.png" class="img-fluid" alt="logo"> -->
+             <!-- <img src="assets/images/decraft_logo.png" class="img-fluid" alt="logo"> -->
+             <!-- <img src="assets/images/strategic_impact.png" class="img-fluid" alt="logo"> -->
+             <!-- <img src="assets/images/eterdunath.png" class="img-fluid" alt="logo"> -->
+              <img src="assets/images/telyra.png" class="img-fluid" alt="logo">
+          </a>
+
+          <div class="navbar-box-shadow position-fixed top-0 start-0"></div>
+
+          <nav class="navbar py-xl-0">
+            <ul
+              class="d-flex justify-content-center justify-content-xl-start flex-xl-row flex-column align-items-xl-center nav-list-wrapper">
+              <li class="nav-list">
+                <a routerLink="/" routerLinkActive="active" class="nav-links fw-normal active "
+                  data-cursor="nft-magnifiers-cursor nft-light-mode-magnifiers-cursor"
+                  data-cursor-text="Click me!">Home</a>
+              </li>
+              <li class="nav-list">
+                <a routerLink="/about"  class="nav-links fw-normal"
+                  data-cursor="nft-magnifiers-cursor nft-light-mode-magnifiers-cursor"
+                  data-cursor-text="Click me!">About</a>
+              </li>
+              <li class="nav-list">
+                <a routerLink="/items"  class="nav-links fw-normal"
+                  data-cursor="nft-magnifiers-cursor nft-light-mode-magnifiers-cursor"
+                  data-cursor-text="Click me!">Items</a>
+              </li>
+              <li class="nav-list">
+                <a routerLink="/faqs" class="nav-links fw-normal"
+                  data-cursor="nft-magnifiers-cursor nft-light-mode-magnifiers-cursor"
+                  data-cursor-text="Click me!">FAQ</a>
+              </li>
+              <li class="nav-list">
+                <a routerLink="/contact-us" class="nav-links"
+                  data-cursor="nft-magnifiers-cursor nft-light-mode-magnifiers-cursor"
+                  data-cursor-text="Click me!">Contact Us</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="header-right-wrapper">
+          <!-- <div class="toggle-wrapper">
+            <div class="toggle"></div>
+          </div> -->
+          <a routerLink="/cart" class="cart-container" style="margin-right: 20px; ">
+            <svg width="28" height="28" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path fill="#d9d9d9" d="M696 472c0 4.4-3.6 8-8 8h-56c-4.4 0-8-3.6-8-8v-88H400v88c0 4.4-3.6 8-8 8h-56c-4.4 0-8-3.6-8-8v-88h-96v456h560V384h-96z"/><path d="M832 312H696v-16c0-101.6-82.4-184-184-184s-184 82.4-184 184v16H192c-17.7 0-32 14.3-32 32v536c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V344c0-17.7-14.3-32-32-32m-432-16c0-61.9 50.1-112 112-112s112 50.1 112 112v16H400zm392 544H232V384h96v88c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-88h224v88c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-88h96z"/></svg>
+            <span class="cart-count">{{cartLength}}</span>
+          </a>
+          <button *ngIf="!userDetails"  class="button primary-btn connect-wallet-button" (click)="openModal()"  id="connectwalletModalLabel">
+            <span class="d-none d-xl-block text-capitalize">Login / Signup</span>
+          </button>
+
+          <a *ngIf="userDetails" routerLink="/my-account"  class="header-avatar-wrapper overflow-hidden rounded-circle bg-transparent d-flex">
+            <img src="assets/images/user_4.png">  
+          </a>
+          <span *ngIf="userDetails" class="fw-normal nav-links"  style="margin-left: 5px;"> {{decryptService.getdecriptData(userDetails.username)}}</span>
+          <a *ngIf="userDetails" (click)="onClickLogout()"  style="margin-left: 15px; height: 20px; margin-top: -10px;">
+             <svg *ngIf="mode === 'dark'" fill="#f8f7f7" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" enable-background="new 0 0 500 500" xml:space="preserve" stroke="#f8f7f7" viewBox="169.5 119.5 161.05 161"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="1"></g><g id="SVGRepo_iconCarrier"> <g> <path d="M250,224c-4.4,0-8,3.6-8,8v24c0,4.4-3.6,8-8,8h-40c-4.4,0-8-3.6-8-8V144c0-4.4,3.6-8,8-8h40c4.4,0,8,3.6,8,8v24 c0,4.4,3.6,8,8,8s8-3.6,8-8v-24c0-13.2-10.8-24-24-24h-40c-13.2,0-24,10.8-24,24v112c0,13.2,10.8,24,24,24h40c13.2,0,24-10.8,24-24 v-24C258,227.6,254.4,224,250,224z"></path> <path d="M328.4,204.8c0.1-0.1,0.2-0.2,0.3-0.3c0,0,0,0,0-0.1c0.1-0.2,0.2-0.4,0.3-0.6c0.1-0.3,0.3-0.5,0.4-0.8 c0.1-0.3,0.2-0.5,0.3-0.8c0.1-0.2,0.2-0.4,0.2-0.7c0.2-1,0.2-2.1,0-3.1c0,0,0,0,0,0c0-0.2-0.1-0.4-0.2-0.7 c-0.1-0.3-0.1-0.5-0.2-0.8c0,0,0,0,0,0c-0.1-0.3-0.3-0.5-0.4-0.8c-0.1-0.2-0.2-0.4-0.3-0.6c-0.3-0.4-0.6-0.9-1-1.2l-32-32 c-3.1-3.1-8.2-3.1-11.3,0c-3.1,3.1-3.1,8.2,0,11.3l18.3,18.3H210c-4.4,0-8,3.6-8,8s3.6,8,8,8h92.7l-18.3,18.3 c-3.1,3.1-3.1,8.2,0,11.3c1.6,1.6,3.6,2.3,5.7,2.3s4.1-0.8,5.7-2.3l32-32c0,0,0,0,0,0C327.9,205.4,328.1,205.1,328.4,204.8z"></path> </g> </g></svg>
+             <svg *ngIf="mode === 'light'" fill="#160404" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" enable-background="new 0 0 500 500" xml:space="preserve" stroke="#160404" viewBox="169.5 119.5 161.05 161"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="1"></g><g id="SVGRepo_iconCarrier"> <g> <path d="M250,224c-4.4,0-8,3.6-8,8v24c0,4.4-3.6,8-8,8h-40c-4.4,0-8-3.6-8-8V144c0-4.4,3.6-8,8-8h40c4.4,0,8,3.6,8,8v24 c0,4.4,3.6,8,8,8s8-3.6,8-8v-24c0-13.2-10.8-24-24-24h-40c-13.2,0-24,10.8-24,24v112c0,13.2,10.8,24,24,24h40c13.2,0,24-10.8,24-24 v-24C258,227.6,254.4,224,250,224z"></path> <path d="M328.4,204.8c0.1-0.1,0.2-0.2,0.3-0.3c0,0,0,0,0-0.1c0.1-0.2,0.2-0.4,0.3-0.6c0.1-0.3,0.3-0.5,0.4-0.8 c0.1-0.3,0.2-0.5,0.3-0.8c0.1-0.2,0.2-0.4,0.2-0.7c0.2-1,0.2-2.1,0-3.1c0,0,0,0,0,0c0-0.2-0.1-0.4-0.2-0.7 c-0.1-0.3-0.1-0.5-0.2-0.8c0,0,0,0,0,0c-0.1-0.3-0.3-0.5-0.4-0.8c-0.1-0.2-0.2-0.4-0.3-0.6c-0.3-0.4-0.6-0.9-1-1.2l-32-32 c-3.1-3.1-8.2-3.1-11.3,0c-3.1,3.1-3.1,8.2,0,11.3l18.3,18.3H210c-4.4,0-8,3.6-8,8s3.6,8,8,8h92.7l-18.3,18.3 c-3.1,3.1-3.1,8.2,0,11.3c1.6,1.6,3.6,2.3,5.7,2.3s4.1-0.8,5.7-2.3l32-32c0,0,0,0,0,0C327.9,205.4,328.1,205.1,328.4,204.8z"></path> </g> </g></svg>
+          </a>
+          <div class="d-block ms-5 d-xl-none">
+            <div class="hamburger" id="hamburger">
+              <span class="line"></span>
+              <span class="line text-center"></span>
+              <span class="line"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>

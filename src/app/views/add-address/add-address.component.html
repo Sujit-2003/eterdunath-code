@@ -1,0 +1,40 @@
+<app-breadcrumb [title]="'Add Address'" />
+ 
+  <section class="faq-section">
+    <div class="container">
+         <form [formGroup]="addressForm" (ngSubmit)="onSubmitForm()">
+            <div class="drop-up-message-form-wrapper">
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="text" class="drop-up-input custom-input placeholder-grey black-color-text p sm" 
+                        placeholder="Enter Door No, Flat No, Building No" formControlName="address1">
+                    </div>
+                    <div class="col-md-12">
+                        <input type="text" class="drop-up-input custom-input placeholder-grey black-color-text p sm" 
+                        placeholder="Enter Road No, Street Name, Locality" formControlName="address2">
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <input type="text" class="drop-up-input custom-input placeholder-grey black-color-text p sm" 
+                        placeholder="Enter City" formControlName="city">
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <input type="text" class="drop-up-input custom-input placeholder-grey black-color-text p sm" 
+                        placeholder="Enter State" formControlName="state">
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <input type="text" class="drop-up-input custom-input placeholder-grey black-color-text p sm" 
+                        placeholder="Enter Country" formControlName="country">
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <input type="text" class="drop-up-input custom-input placeholder-grey black-color-text p sm" 
+                        placeholder="Enter Pin Code" formControlName="pinCode">
+                    </div>
+                </div>  
+            </div>
+            <div class="text-center">
+                   <button type="submit" [disabled]="addressForm.invalid" class="button primary-btn placeholder-grey">Add Address</button>
+            </div>
+          </form>
+
+   </div>
+  </section>

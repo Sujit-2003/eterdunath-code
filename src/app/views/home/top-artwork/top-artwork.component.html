@@ -1,0 +1,97 @@
+<section class="top-artwork-section section-pt position-relative">
+    <div class="container">
+      <div class="top-artwork-wrapper d-flex">
+        <div class="top-artwork-left-card position-relative">
+          <div class="d-flex flex-column justify-content-start align-items-sm-start w-100">
+            <div class="d-flex align-items-baseline mb-4">
+              <h3 class="small-title bg-text text-start">Top</h3>
+              <div class="top-artwork-flame-img-card position-relative z-1">
+                <img src="./assets/images/nft/flame.png" alt="nft-flame-image" class="image-ratio">
+                <div class="top-artwork-circle position-absolute rounded-circle z-n1"></div>
+              </div>
+            </div>
+            <p class="small-title bg-text text-start d-inline-block">Categories</p>
+            <h2 class="top-artwork-title title bg-text bg-text-stroke d-inline-block text-start">Categories</h2>
+          </div>
+          <div class="top-artwork-swiper-btn-card d-flex align-items-center">
+            <button
+              class="swiper-custom-arrow-btn top-artwork-prev-button transparent-gradiant-hover-btn transition-03-linear  z-1 position-relative d-flex justify-content-center align-items-center rounded-circle bg-transparent">
+              <span class="d-flex justify-content-center align-items-center" data-icon="iconNextArrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> 
+                  <path d="M20 12.75C20.4142 12.75 20.75 12.4142 20.75 12C20.75 11.5858 20.4142 11.25 20 11.25L20 12.75ZM20 11.25L4 11.25L4 12.75L20 12.75L20 11.25Z" fill="currentColor"/>
+                  <path d="M10 18L4 12L10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <button
+              class="swiper-custom-arrow-btn top-artwork-next-button transparent-gradiant-hover-btn transition-03-linear  z-1 position-relative d-flex justify-content-center align-items-center rounded-circle bg-transparent">
+              <span class="d-flex justify-content-center align-items-center" data-icon="iconPrevArrow">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.66669 13.25C4.25247 13.25 3.91669 13.5858 3.91669 14C3.91669 14.4142 4.25247 14.75 4.66669 14.75V13.25ZM4.66669 14.75H23.3334V13.25H4.66669V14.75Z" fill="currentColor"/>
+                  <path d="M16.3333 7L23.3333 14L16.3333 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+          <div class="top-artwork-star-line-center position-absolute z-1">
+            <app-star-line />
+          </div>
+        </div>
+        <div class="top-artwork-swiper-card nft-swiper-wraaper position-relative">
+          <div >
+            <swiper-container [config]="config" init="false" class="swiper top-artwork-swiper swiper-initialized swiper-horizontal swiper-backface-hidden" >
+                    <!-- Slides -->
+                      @for (slide of categoriesList; track $index) {
+                      <swiper-slide class="swiper-slide overflow-hidden" style="width: 365px; margin-right: 5px;" [id]="$index.toString()">
+                        <div class="top-artwork-card transition-03-linear ratio ratio-1x1">
+                          <div class="top-artwork-img-card w-100 h-100 position-absolute top-0 z-n1 start-0">
+                            <img [src]="slide.cat_image_url" alt="nft-pikachu" class="w-100 h-100"/>
+                          </div>
+                          <div class="top-artwork-text-card position-absolute d-flex flex-column justify-content-end h-100">
+                            <div class="top-artwork-data">
+                              <h5 class="top-artwork-name p lg text-capitalize fw-normal text-white text-ellipsis line-clamp-3">
+                                {{slide.catname}}
+                              </h5>
+                              <!-- <div class="top-artwork-price d-flex align-items-center justify-content-center">
+                                <span class="d-inline-block fw-medium text-white">{{slide.text}}</span>
+                              </div> -->
+                            </div>
+                            <div class="top-artwork-redirect-arrow-box position-absolute">
+                              <a [routerLink]="['/items']" [queryParams]="{category: slide.id}" class="w-100 h-100 d-flex">
+                                <span class="top-artwork-redirect-card position-relative d-inline-flex justify-content-center align-items-center text-decoration-none cursor-pointer w-100 h-100">
+                                  <span class="d-flex align-items-center z-1 transition-03-linear w-100 h-100">
+                                    <span class="top-artwork-redirect-inner-card transition-03-linear w-100 h-100">
+                                      <i data-icon="iconHalfCircleShape" class="d-flex justify-content-center align-items-center transition-03-linear position-absolute">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="position-absolute">
+                                          <path d="m100,0H0v100C0,44.77,44.77,0,100,0Z" fill="currentColor"></path>
+                                        </svg>
+                                      </i>
+                                      <span class="top-artwork-arrow transition-03-linear position-relative z-1 rounded-circle position-relative d-flex justify-content-center align-items-center">
+                                        <span class="z-1 d-flex justify-content-center align-items-center" data-icon="iconRedirectArrow">
+                                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 1.87549C4.01675 1.87549 3.625 1.48374 3.625 1.00049C3.625 0.517239 4.01675 0.125488 4.5 0.125488H15C15.4833 0.125488 15.875 0.517239 15.875 1.00049V11.5005C15.875 11.9837 15.4833 12.3755 15 12.3755C14.5168 12.3755 14.125 11.9837 14.125 11.5005V3.11293L1.61872 15.6192C1.27701 15.9609 0.72299 15.9609 0.381282 15.6192C0.0395728 15.2775 0.0395728 14.7235 0.381282 14.3818L12.8876 1.87549H4.5Z" fill="currentColor"></path>
+                                          </svg>
+                                        </span>
+                                      </span>
+                                      <i data-icon="iconHalfCircleShape" class="d-flex justify-content-center align-items-center transition-03-linear position-absolute">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="position-absolute">
+                                          <path d="m100,0H0v100C0,44.77,44.77,0,100,0Z" fill="currentColor"></path>
+                                        </svg>
+                                      </i>
+                                    </span>
+                                  </span>
+                                </span>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </swiper-slide>
+                    }
+                    
+                  </swiper-container>
+          <!-- <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span> -->
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>

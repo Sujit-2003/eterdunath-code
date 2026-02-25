@@ -1,0 +1,16 @@
+<app-breadcrumb [title]="'Payment'" />
+<section class="faq-section">
+    <div class="container">
+        <div class="row text-center">
+            <div>
+                <qrcode [qrdata]="qrValue" [width]="512" [errorCorrectionLevel]="'M'"></qrcode>
+            </div>
+            <div class="mt-3 mb-3">
+                <h5>Please Scan and Make Payment</h5>
+            </div>
+            <div class="">
+                <p>QR Code expires in {{displayTime}} Seconds</p>
+            </div>
+        </div>
+    </div>
+</section>

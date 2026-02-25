@@ -1,0 +1,101 @@
+ <section class="section-mid-pt">
+    <div class="container">
+      <div class="live-auction-top-card d-flex justify-content-between align-items-center">
+        <div class="text-wrapper d-flex flex-column justify-content-start align-items-start">
+          <h2 class="live-auction-main-heading d-inline-block title bg-text text-start bg-text-stroke">Trending Items</h2>
+          <h3 class="live-auction-title small-title d-inline-block bg-text text-start">Trending Items</h3>
+        </div>
+        <div class="live-auction-swiper-btn-card d-flex align-items-center">
+          <button
+            class="swiper-custom-arrow-btn live-auction-prev-button transparent-gradiant-hover-btn transition-03-linear   z-1 position-relative bg-transparent d-flex justify-content-center align-items-center rounded-circle transition-03-linear">
+            <span class="d-flex justify-content-center align-items-center" data-icon="iconNextArrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> 
+                  <path d="M20 12.75C20.4142 12.75 20.75 12.4142 20.75 12C20.75 11.5858 20.4142 11.25 20 11.25L20 12.75ZM20 11.25L4 11.25L4 12.75L20 12.75L20 11.25Z" fill="currentColor"/>
+                  <path d="M10 18L4 12L10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+          </button>
+          <button
+            class="swiper-custom-arrow-btn live-auction-next-button transparent-gradiant-hover-btn transition-03-linear  z-1 position-relative bg-transparent d-flex justify-content-center align-items-center rounded-circle transition-03-linear">
+            <span class="d-flex justify-content-center align-items-center" data-icon="iconPrevArrow">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.66669 13.25C4.25247 13.25 3.91669 13.5858 3.91669 14C3.91669 14.4142 4.25247 14.75 4.66669 14.75V13.25ZM4.66669 14.75H23.3334V13.25H4.66669V14.75Z" fill="currentColor"/>
+                  <path d="M16.3333 7L23.3333 14L16.3333 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="live-auction-swiper-card-wrapper w-100 position-relative">
+        <div class="live-auction-swiper-card position-relative">
+          <swiper-container [config]="config" init="false" class=" swiper live-auction-swiper live-auction-swiper-wrapper">
+              @for (item of itemsList; track $index) {
+                <a [routerLink]="['/item-details', item.id]" class="swiper-slide overflow-hidden">
+                <div class="live-auction-card position-relative transition-03-linear ratio">
+                  <div class="live-auction-img-card z-n1">
+                    <!-- <div class="bg-lupine h4  w-100 h-100 d-flex justify-content-center section-mid-pt">
+                      492X686
+                    </div> -->
+                    <img [src]="item.image_url" />
+                  </div>
+                  <div
+                    class="live-auction-text-card position-absolute d-flex flex-column justify-content-end transition-03-linear">
+                    <div class="live-auction-card-data w-100 position-relative z-1">
+                      <div class="d-flex justify-content-between align-items-xl-center align-items-start">
+                        <h4
+                          class="live-auction-card-title  text-white fw-semibold text-ellipsis line-clamp-3 text-capitalize">
+                          {{item.itemname}}</h4>
+                        
+                      </div>
+                      <div class="d-flex flex-column">
+                        <div class="d-flex align-items-center">
+                          <p class="live-auction-by sm fw-normal">by </p>
+                          <p class="live-auction-by-name sm fw-normal text-white">{{item?.artist?.aname}}</p>
+                        </div>
+                      </div>
+                      <div class="live-auction-price-card d-flex justify-content-between align-items-xl-center">
+                        <div class="d-flex align-items-center live-auction-clock-card">
+                          <span class="live-auction-time p sm d-inline-block text-white fw-normal">&#8377; {{item.itemcost}}</span>
+                        </div>
+                      </div>
+                      <div class="live-auction-avatar-card rounded-circle position-absolute overflow-hidden">
+                        <div class="live-auction-avatar text-center w-100 h-100">
+                          <!-- <div
+                            class="bg-psychic text-white font-xxs w-100 h-100 d-flex justify-content-center align-items-center">
+                            48X48
+                          </div> -->
+                          <img [src]="$index % 3 === 0 ? 'assets/images/user_3.png' : $index % 3 === 1 ? 'assets/images/people.png' : 'assets/images/admin.png' " style="height: 40px; " />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="live-auction-place-bid-card transition-03-linear d-flex justify-content-center align-items-end h-max-content position-absolute z-2 start-0transition-03-linear">
+                    <a [routerLink]="['/item-details', item.id]"  class="live-auction-place-bid-btn button primary-btn">
+                      <!-- <span
+                        class="live-auction-place-bid-icon d-flex justify-content-center align-items-center text-white"
+                        data-icon="iconTrolly">
+                        <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg"> 
+                          <path d="M0.0841637 0.751202C0.221549 0.360436 0.6497 0.15503 1.04047 0.292416L1.34187 0.39838C1.95839 0.615112 2.48203 0.799188 2.89411 1.00139C3.33474 1.21759 3.71259 1.48393 3.99677 1.89979C4.27875 2.31243 4.39517 2.76515 4.4489 3.26153C4.47295 3.48373 4.48564 3.72967 4.49233 4H15.1305C16.8155 4 18.3323 4 18.7762 4.57708C19.2202 5.15417 19.0466 6.02369 18.6995 7.76275L18.1997 10.1875C17.8846 11.7164 17.727 12.4808 17.1753 12.9304C16.6236 13.38 15.8431 13.38 14.2821 13.38H8.97919C6.19028 13.38 4.79583 13.38 3.92943 12.4662C3.06302 11.5523 2.99979 10.5816 2.99979 7.64L2.99979 5.03832C2.99979 4.29837 2.99877 3.80316 2.95761 3.42295C2.91828 3.0596 2.84858 2.87818 2.75832 2.74609C2.67026 2.61723 2.53659 2.4968 2.23336 2.34802C1.91052 2.18961 1.47177 2.03406 0.804159 1.79934L0.54295 1.7075C0.152184 1.57012 -0.0532216 1.14197 0.0841637 0.751202Z" fill="currentColor"/>
+                          <path d="M5.5 16C6.32843 16 7 16.6716 7 17.5C7 18.3284 6.32843 19 5.5 19C4.67157 19 4 18.3284 4 17.5C4 16.6716 4.67157 16 5.5 16Z" fill="currentColor"/>
+                          <path d="M14.5 16.0001C15.3284 16.0001 16 16.6716 16 17.5001C16 18.3285 15.3284 19.0001 14.5 19.0001C13.6716 19.0001 13 18.3285 13 17.5001C13 16.6716 13.6716 16.0001 14.5 16.0001Z" fill="currentColor"/>
+                        </svg>
+                      </span> -->
+                      <span
+                        class="live-auction-place-bid-text p sm d-inline-block fw-medium text-white text-capitalize lh-base">View Details</span>
+                    </a>
+                  </div>
+                </div>
+              </a>
+              }
+          </swiper-container>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center align-items-center">
+        <a  routerLink="/items"
+          class="explore-more-link h6 sm fw-medium text-decoration-underline d-inline-block text-center"
+          data-cursor-text="Click me!" data-cursor="nft-click-me-cursor">Explore
+          More</a>
+      </div>
+    </div>
+  </section>
